@@ -47,7 +47,7 @@ export function UseCaseStrip() {
   const role = useStore(s => s.role); const advisories = useStore(s => s.advisories);
   const list = UCS.filter(u => { const a = advisories.find(x => x.id === u.advId); return !a || advVisible(role, a); });
   return (
-    <Panel flush title="AI Advisory Centre" eyebrow={`${list.length === UCS.length ? 'Six AI use cases' : `${list.length} of ${UCS.length} AI use cases in your scope`} · open one for the full analysis`} actions={<><Chip tone="ai" title="Predictions confirmed by verified SCADA outcomes"><Sparkles size={10} /> Verified precision {Math.round((RECORD_TOTAL.ok / RECORD_TOTAL.n) * 100)}% · {RECORD_TOTAL.ok} of {RECORD_TOTAL.n}</Chip><Chip tone="ai">Advisory only</Chip></>}>
+    <Panel flush title="AI Advisory Centre" actions={<><Chip tone="ai" title="Predictions confirmed by verified SCADA outcomes"><Sparkles size={10} /> Verified precision {Math.round((RECORD_TOTAL.ok / RECORD_TOTAL.n) * 100)}% · {RECORD_TOTAL.ok} of {RECORD_TOTAL.n}</Chip><Chip tone="ai">Advisory only</Chip></>}>
       {list.length ? <div className="uc-strip" role="list">{list.map(u => <div role="listitem" key={u.id} style={{ display: 'contents' }}><UcCard id={u.id} /></div>)}</div> : <div className="app-empty" style={{ padding: 18 }}>None of the AI use cases relate to your cluster right now.</div>}
     </Panel>
   );
